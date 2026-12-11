@@ -1,57 +1,310 @@
+:root {
+  --bg-dark: #060f1d;
+  --bg-panel: #0b1b32;
+  --bg-glass: rgba(8, 21, 40, 0.88);
+  --blue: #38bdf8;
+  --blue-bright: #60a5fa;
+  --blue-deep: #1d4ed8;
+  --gold: #f59e0b;
+  --red: #ef4444;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --border: rgba(56, 189, 248, 0.22);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: linear-gradient(135deg, #0f172a, #1e293b);
-  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
-  color: #e2e8f0;
+  background: var(--bg-dark);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.7;
 }
 
-.card {
-  max-width: 640px;
-  margin: 24px;
-  padding: 36px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 16px;
+/* 顶部导航栏 */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(10px);
-}
-
-h1 { margin-top: 0; color: #38bdf8; }
-.subtitle { color: #94a3b8; margin-bottom: 24px; }
-a { color: #7dd3fc; text-decoration: none; }
-a:hover { text-decoration: underline; }
-
-.tags {
+  border-bottom: 3px solid var(--blue-deep);
+  padding: 12px 32px;
   display: flex;
+  justify-content: space-between;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 10px;
-  padding: 0;
-  list-style: none;
+  gap: 12px;
 }
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #0f172a;
+}
+.brand-logo { display: flex; flex-direction: column; line-height: 1.1; }
+.brand-en {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #0f172a;
+  text-shadow: 2px 2px 0 rgba(148, 163, 184, 0.45);
+}
+.brand-sub { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #1e293b; }
+.step-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 14px; }
+.step-bars i { display: block; width: 4px; border-radius: 1px; }
+.step-bars .b1 { height: 6px; background: #111827; }
+.step-bars .b2 { height: 10px; background: var(--red); }
+.step-bars .b3 { height: 14px; background: var(--gold); }
 
-.tags li {
-  padding: 6px 12px;
-  color: #bae6fd;
+.nav-links a {
+  color: #1e293b;
+  text-decoration: none;
+  margin-left: 24px;
+  font-size: 15px;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--blue-deep); }
+
+/* 第一屏：Landed 全屏星空卫星视觉封面 */
+.hero {
+  position: relative;
+  min-height: 86vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 72px 24px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 25%, #12325e 0%, #071324 55%, #040a14 100%);
+}
+.hero-bg-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.72;
+  pointer-events: none;
+}
+.hero-inner { position: relative; z-index: 2; max-width: 840px; }
+.badge-ht {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 99px;
+  border: 1px solid rgba(245, 158, 11, 0.65);
+  background: rgba(245, 158, 11, 0.14);
+  color: #fcd34d;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+.hero h1 { font-size: 40px; margin: 0 0 10px; letter-spacing: 1px; color: #fff; }
+.hero .en-name { font-size: 16px; color: var(--blue); letter-spacing: 1.4px; margin-bottom: 24px; }
+.hero .intro { color: #cbd5e1; font-size: 16px; margin: 0 auto 32px; max-width: 740px; }
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  margin: 6px;
+  transition: all 0.2s;
+}
+.btn-blue { background: var(--blue-deep); color: #fff; border: 1px solid var(--blue); }
+.btn-blue:hover { background: #2563eb; transform: translateY(-2px); }
+.btn-ghost { border: 1px solid rgba(255, 255, 255, 0.4); color: #fff; }
+.btn-ghost:hover { border-color: var(--blue); color: var(--blue); }
+
+/* Landed 标志性全屏视差矢量分屏（Spotlight） */
+.spotlight {
+  position: relative;
+  min-height: 440px;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  border-top: 1px solid var(--border);
+  background: linear-gradient(135deg, #071426 0%, #0e294d 100%);
+}
+.spotlight-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.9;
+  pointer-events: none;
+}
+.spotlight.right { justify-content: flex-end; }
+.spotlight.left { justify-content: flex-start; }
+.spotlight-content {
+  position: relative;
+  z-index: 2;
+  width: min(520px, 100%);
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  padding: 46px 38px;
+  border-left: 3px solid var(--blue);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.spotlight.left .spotlight-content { border-left: none; border-right: 3px solid var(--blue); }
+.spotlight-tag { color: var(--blue); font-size: 13px; font-weight: 700; letter-spacing: 1.5px; margin-bottom: 8px; }
+.spotlight-content h2 { margin: 0 0 14px; font-size: 26px; color: #fff; }
+.spotlight-content ul { padding-left: 18px; margin: 0; color: #cbd5e1; }
+.spotlight-content li { margin-bottom: 8px; }
+
+/* 通用板块 */
+.section { max-width: 1120px; margin: 0 auto; padding: 72px 24px; }
+.section-head { text-align: center; margin-bottom: 42px; }
+.section-head h2 { font-size: 30px; margin: 0 0 8px; color: #fff; }
+.section-head p { color: var(--muted); margin: 0; }
+.line-accent { width: 64px; height: 3px; background: linear-gradient(90deg, var(--blue), var(--gold)); margin: 14px auto 0; }
+
+/* 板块 4 & 5：专题图像 + GIS 研发 */
+.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.tech-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+}
+.tech-card h3 { margin-top: 0; color: var(--blue); font-size: 20px; }
+.chip-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.chip {
+  font-size: 13px;
+  padding: 4px 12px;
+  border-radius: 6px;
   background: rgba(56, 189, 248, 0.12);
   border: 1px solid rgba(56, 189, 248, 0.3);
-  border-radius: 999px;
-  font-size: 0.9rem;
+  color: #bae6fd;
 }
 
-.github-button {
-  display: inline-block;
-  margin-top: 12px;
-  padding: 10px 16px;
-  color: #0f172a;
-  background: #38bdf8;
-  border-radius: 8px;
-  font-weight: 600;
+/* 8 大应用领域全矢量插画卡片 */
+.domain-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.domain-card {
+  position: relative;
+  height: 196px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: linear-gradient(145deg, #0d2342, #081529);
+  display: flex;
+  align-items: flex-end;
+  transition: transform 0.25s, border-color 0.25s;
+}
+.domain-card:hover { transform: translateY(-4px); border-color: var(--blue); }
+.domain-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.85;
+  transition: transform 0.35s;
+}
+.domain-card:hover .domain-svg { transform: scale(1.05); }
+.domain-label {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(180deg, transparent 0%, rgba(6, 15, 29, 0.94) 68%);
+  font-weight: 700;
+  font-size: 16px;
+  color: #fff;
+}
+.domain-label small { display: block; font-weight: 400; font-size: 12px; color: var(--blue); }
+
+/* S-T-E-P 专属文化排版 */
+.culture-section { background: #091527; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.step-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+.step-card {
+  background: linear-gradient(145deg, #0f2544, #091629);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: 12px;
+  padding: 28px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.step-big {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 64px;
+  line-height: 0.9;
+  font-weight: 700;
+  color: var(--blue);
+  text-shadow: 0 4px 18px rgba(56, 189, 248, 0.35);
+}
+.step-right { display: flex; flex-direction: column; justify-content: center; }
+.step-cn {
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.55em;
+  margin-bottom: 2px;
+}
+.step-en {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  color: #93c5fd;
+  letter-spacing: 0.5px;
 }
 
-.github-button:hover {
-  background: #7dd3fc;
-  text-decoration: none;
+/* 国家高新技术企业烫金荣誉勋章 + 联系方式 */
+.contact-box {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 24px;
+}
+.honor-plaque {
+  background: linear-gradient(145deg, #0f2442, #091628);
+  border: 1px solid rgba(245, 158, 11, 0.55);
+  border-radius: 14px;
+  padding: 30px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+}
+.honor-badge {
+  flex-shrink: 0;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.28), rgba(245, 158, 11, 0.06));
+  border: 2px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.info-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 30px;
+}
+.info-card h3 { margin-top: 0; color: var(--blue); }
+
+footer {
+  text-align: center;
+  padding: 28px 20px;
+  color: var(--muted);
+  font-size: 14px;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 768px) {
+  .hero h1 { font-size: 28px; }
+  .spotlight { min-height: 360px; }
+  .navbar { padding: 12px 16px; }
+  .nav-links { width: 100%; display: flex; gap: 14px; flex-wrap: wrap; }
+  .nav-links a { margin-left: 0; font-size: 14px; }
+  .honor-plaque { flex-direction: column; text-align: center; }
 }

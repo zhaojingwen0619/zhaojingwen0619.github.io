@@ -3,42 +3,316 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>赵雯的个人主页</title>
+  <title>西安施德普遥感科技有限公司 | Xi’an STEP Remote Sensing</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="card">
-    <h1>你好，我是赵雯 👋</h1>
-    <p class="subtitle">正在用 GitHub 学生包开启从零到一的开发之旅</p>
-
-    <section>
-      <h2>关于我</h2>
-      <p>我喜欢古琴与书法，也喜欢在 YouTube 上发现有趣的视频。希望把那些打动我的视频收藏并分享在自己的网页上。现在，我正一步步学习网页开发，让这个小小的个人主页变得更丰富。</p>
-    </section>
-
-    <section>
-      <h2>我的技能与学习</h2>
-      <ul class="tags" aria-label="技能与正在学习的技术">
-        <li>Git</li>
-        <li>Python</li>
-        <li>HTML/CSS</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>我的学习记录</h2>
-      <ul>
-        <li>
-          <a href="https://github.com/zhaojingwen0619/hello-github-journey" target="_blank">
-            hello-github-journey（每日代码打卡仓库）
-          </a>
-        </li>
-      </ul>
-    </section>
-
-    <a class="github-button" href="https://github.com/zhaojingwen0619" target="_blank" rel="noopener noreferrer">
-      访问我的 GitHub
+  <header class="navbar">
+    <a class="brand" href="#top">
+      <div class="brand-logo">
+        <span class="brand-en">STEP</span>
+        <span class="brand-sub">
+          <span class="step-bars" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></span>
+          施德普遥感科技
+        </span>
+      </div>
     </a>
-  </main>
+    <nav class="nav-links">
+      <a href="#top">首页</a>
+      <a href="#services">核心业务</a>
+      <a href="#domains">应用领域</a>
+      <a href="#culture">企业文化</a>
+      <a href="#contact">资质与联系</a>
+    </nav>
+  </header>
+
+  <!-- 首屏：深空星海 + 卫星扫描轨道矢量图 -->
+  <section class="hero" id="top">
+    <svg class="hero-bg-svg" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="glow" cx="50%" cy="40%" r="55%">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#071324" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <rect width="1440" height="800" fill="url(#glow)" />
+      <!-- 星空微粒 -->
+      <g fill="#ffffff" opacity="0.75">
+        <circle cx="140" cy="120" r="1.5" /><circle cx="310" cy="210" r="1" /><circle cx="480" cy="95" r="2" />
+        <circle cx="670" cy="150" r="1.2" /><circle cx="890" cy="80" r="1.8" /><circle cx="1080" cy="190" r="1.4" />
+        <circle cx="1290" cy="130" r="2" /><circle cx="210" cy="490" r="1.4" /><circle cx="1230" cy="440" r="1.6" />
+        <circle cx="960" cy="610" r="1.3" /><circle cx="410" cy="640" r="1.8" /><circle cx="790" cy="310" r="1.2" />
+      </g>
+      <!-- 卫星遥感扫描轨道弧线 -->
+      <ellipse cx="720" cy="820" rx="920" ry="380" fill="none" stroke="#38bdf8" stroke-opacity="0.18" stroke-width="1.5" stroke-dasharray="8 8" />
+      <ellipse cx="720" cy="820" rx="700" ry="270" fill="none" stroke="#60a5fa" stroke-opacity="0.25" stroke-width="1.2" />
+      <circle cx="1160" cy="290" r="5" fill="#38bdf8" />
+      <circle cx="1160" cy="290" r="16" fill="none" stroke="#38bdf8" stroke-opacity="0.45" />
+      <path d="M1160 290 L760 720 M1160 290 L980 740" stroke="#38bdf8" stroke-opacity="0.14" stroke-width="1.5" />
+    </svg>
+
+    <div class="hero-inner">
+      <div class="badge-ht">★ 国家高新技术企业（2024 认证）｜ 2017 年创立于西安</div>
+      <h1>西安施德普遥感科技有限公司</h1>
+      <div class="en-name">Xi’an STEP Remote Sensing Technology Co., LTD.</div>
+      <p class="intro">
+        西安施德普遥感科技有限公司是一家具有地学背景的专门从事遥感应用研究的高新技术企业。致力于遥感技术在资源、矿产、环境、地质灾害、工程地质等领域的应用实践和技术创新，提供空间数据采集与处理、遥感专题分析及行业综合解决方案的全方位应用服务。
+      </p>
+      <a class="btn btn-blue" href="#services">探索核心业务 ↓</a>
+      <a class="btn btn-ghost" href="#contact">资质与联系</a>
+    </div>
+  </section>
+
+  <!-- 视差板块 1：地质等高线矢量背景 -->
+  <section class="spotlight right" id="services">
+    <svg class="spotlight-svg" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="none" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="1.5">
+        <path d="M-50 420 Q180 280 390 360 T820 310 T1250 380" />
+        <path d="M-50 360 Q200 210 420 300 T850 240 T1250 320" />
+        <path d="M-50 300 Q220 140 440 240 T880 180 T1250 260" />
+        <path d="M-50 240 Q240 80 460 180 T900 120 T1250 200" />
+      </g>
+      <circle cx="280" cy="240" r="70" fill="none" stroke="#f59e0b" stroke-opacity="0.3" stroke-dasharray="5 5" />
+      <circle cx="280" cy="240" r="6" fill="#f59e0b" />
+    </svg>
+    <div class="spotlight-content">
+      <span class="spotlight-tag">01 / GEOLOGY &amp; MINERALS</span>
+      <h2>地质矿产技术服务</h2>
+      <ul>
+        <li>遥感地质调查与遥感地质填图</li>
+        <li>建设项目压覆矿产资源储量评估报告</li>
+        <li>矿山资源储量核查报告编制</li>
+        <li>煤及新能源矿产资源勘查服务</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 视差板块 2：线性工程与无人机航迹矢量背景 -->
+  <section class="spotlight left">
+    <svg class="spotlight-svg" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path d="M0 390 C280 390 420 180 740 220 C960 250 1080 140 1200 120" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-opacity="0.45" />
+      <path d="M0 430 C280 430 420 220 740 260 C960 290 1080 180 1200 160" fill="none" stroke="#60a5fa" stroke-width="1.2" stroke-dasharray="8 6" stroke-opacity="0.35" />
+      <g fill="#38bdf8" opacity="0.55">
+        <circle cx="740" cy="220" r="6" /><circle cx="960" cy="215" r="5" /><circle cx="1100" cy="145" r="5" />
+      </g>
+    </svg>
+    <div class="spotlight-content">
+      <span class="spotlight-tag">02 / ENGINEERING GEOLOGY</span>
+      <h2>工程地质遥感应用</h2>
+      <ul>
+        <li>公路、铁路、电力、天然气管线工程地质选线</li>
+        <li>地质灾害危险性评估与工程治理</li>
+        <li>矿山采空区调查与评价</li>
+        <li>遥感水文地质调查分析</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 视差板块 3：山水生态监测网格矢量背景 -->
+  <section class="spotlight right">
+    <svg class="spotlight-svg" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path d="M0 440 L180 280 L340 370 L530 200 L720 380 L1200 300 L1200 500 L0 500 Z" fill="#10b981" fill-opacity="0.12" />
+      <path d="M0 440 L180 280 L340 370 L530 200 L720 380 L1200 300" fill="none" stroke="#10b981" stroke-opacity="0.45" stroke-width="2" />
+      <g stroke="#38bdf8" stroke-opacity="0.14" stroke-width="1">
+        <line x1="120" y1="60" x2="120" y2="460" /><line x1="240" y1="60" x2="240" y2="460" />
+        <line x1="360" y1="60" x2="360" y2="460" /><line x1="480" y1="60" x2="480" y2="460" />
+        <line x1="60" y1="160" x2="620" y2="160" /><line x1="60" y1="280" x2="620" y2="280" />
+      </g>
+    </svg>
+    <div class="spotlight-content">
+      <span class="spotlight-tag">03 / ECOLOGY &amp; ENVIRONMENT</span>
+      <h2>生态环境遥感应用</h2>
+      <ul>
+        <li>遥感生态环境地质调查与监测</li>
+        <li>矿山环境遥感调查与动态监测</li>
+        <li>建设项目生态环境影响评价</li>
+        <li>农业面源与重金属污染防治技术服务</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 板块 4 & 5 -->
+  <section class="section">
+    <div class="section-head">
+      <h2>遥感数据与软件研发能力</h2>
+      <p>多源卫星影像解译 × 行业地理信息系统自主研发</p>
+      <div class="line-accent"></div>
+    </div>
+    <div class="two-col">
+      <div class="tech-card">
+        <h3>04. 遥感专题图像制作</h3>
+        <p style="color:#cbd5e1;">支持多平台、多尺度光学及航测影像精准处理与专题制图：</p>
+        <div class="chip-list">
+          <span class="chip">TM / ETM</span>
+          <span class="chip">IKONOS</span>
+          <span class="chip">WorldView</span>
+          <span class="chip">SPOT</span>
+          <span class="chip">ASTER</span>
+          <span class="chip">资源三号</span>
+          <span class="chip">高分一号 / 高分二号</span>
+          <span class="chip">无人机航测影像</span>
+        </div>
+      </div>
+      <div class="tech-card">
+        <h3>05. 地理信息系统及软件研发</h3>
+        <p style="color:#cbd5e1;">深耕行业数字化管理与空间决策平台定制研发：</p>
+        <div class="chip-list">
+          <span class="chip">矿山采空区信息管理系统</span>
+          <span class="chip">地质资料信息管理系统</span>
+          <span class="chip">生态环境信息管理系统</span>
+          <span class="chip">公路信息管理系统</span>
+          <span class="chip">智慧矿山综合系统</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 大应用领域全矢量插画卡片 -->
+  <section class="section" id="domains" style="padding-top: 16px;">
+    <div class="section-head">
+      <h2>八大重点应用领域</h2>
+      <p>空天地一体化遥感技术全面赋能行业实践</p>
+      <div class="line-accent"></div>
+    </div>
+    <div class="domain-grid">
+      <div class="domain-card">
+        <svg class="domain-svg" viewBox="0 0 300 200" aria-hidden="true">
+          <rect x="30" y="30" width="90" height="60" fill="#10b981" fill-opacity="0.18" stroke="#38bdf8" stroke-opacity="0.4" />
+          <polygon points="130,30 260,40 240,120 120,100" fill="#38bdf8" fill-opacity="0.14" stroke="#38bdf8" stroke-opacity="0.45" />
+          <polygon points="40,100 160,115 140,170 30,160" fill="#f59e0b" fill-opacity="0.12" stroke="#f59e0b" stroke-opacity="0.35" />
+        </svg>
+        <div class="domain-label">01. 国土资源<small>土地调查与空间监管</small></div>
+      </div>
+      <div class="domain-card">
+        <svg class="domain-svg" viewBox="0 0 300 200" aria-hidden="true">
+          <path d="M20 140 Q90 60 160 110 T280 70" fill="none" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.5" />
+          <path d="M20 165 Q95 95 165 135 T280 95" fill="none" stroke="#60a5fa" stroke-width="1.5" stroke-opacity="0.35" />
+          <circle cx="160" cy="110" r="24" fill="none" stroke="#f59e0b" stroke-opacity="0.45" stroke-dasharray="4 4" />
+        </svg>
+        <div class="domain-label">02. 地质勘查<small>遥感填图与构造解译</small></div>
+      </div>
+      <div class="domain-card">
+        <svg class="domain-svg" viewBox="0 0 300 200" aria-hidden="true">
+          <polygon points="150,30 220,75 190,145 105,135 85,70" fill="#f59e0b" fill-opacity="0.14" stroke="#f59e0b" stroke-opacity="0.55" />
+          <line x1="150" y1="30" x2="145" y2="140" stroke="#f59e0b" stroke-opacity="0.3" />
+        </svg>
+        <div class="domain-label">03. 矿产资源<small>压覆评估与储量核查</small></div>
+      </div>
+      <div class="domain-card">
+        <svg class="domain-svg" viewBox="0 0 300 200" aria-hidden="true">
+          <path d="M20 150 L90 70 L160 120 L220 55 L285 140" fill="none" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.5" />
+          <rect x="65" y="125" width="170" height="28" fill="#38bdf8" fill-opacity="0.1" stroke="#38bdf8" stroke-opacity="0.35" />
+        </svg>
+        <div class="domain-label">04. 煤炭及能源矿产<small>采空区评价与智慧矿山</small></div>
+      </div>
+      <div class="domain-card">
+        <svg class="domain-svg" viewBox="0 0 300 200" aria-hidden="true">
+          <path d="M90 150 L110 45 L130 150 M85 80 L135 80 M80 105 L140 105" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-opacity="0.55" />
+          <path d="M135 80 Q210 115 280 75" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-opacity="0.55" />
+        </svg>
+        <div class="domain-label">05. 电网工程<small>输电走廊选线与巡检</small></div>
+      </div>
+      <div class="domain-card">
+        <svg class="domain-svg" viewBox="0 0 300 200" aria-hidden="true">
+          <path d="M15 160 C90 150 130 60 285 45" fill="none" stroke="#38bdf8" stroke-width="6" stroke-opacity="0.22" />
+          <path d="M15 160 C90 150 130 60 285 45" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="8 6" stroke-opacity="0.7" />
+        </svg>
+        <div class="domain-label">06. 公路铁路选线<small>线性工程地质勘选</small></div>
+      </div>
+      <div class="domain-card">
+        <svg class="domain-svg" viewBox="0 0 300 200" aria-hidden="true">
+          <path d="M20 140 Q110 55 190 115 T285 80 L285 180 L20 180 Z" fill="#10b981" fill-opacity="0.18" />
+          <path d="M20 140 Q110 55 190 115 T285 80" fill="none" stroke="#10b981" stroke-width="2" stroke-opacity="0.65" />
+        </svg>
+        <div class="domain-label">07. 生态环境地质<small>生态修复与动态监测</small></div>
+      </div>
+      <div class="domain-card">
+        <svg class="domain-svg" viewBox="0 0 300 200" aria-hidden="true">
+          <rect x="45" y="75" width="36" height="80" fill="#38bdf8" fill-opacity="0.15" stroke="#38bdf8" stroke-opacity="0.45" />
+          <rect x="95" y="45" width="44" height="110" fill="#38bdf8" fill-opacity="0.22" stroke="#38bdf8" stroke-opacity="0.55" />
+          <rect x="155" y="65" width="38" height="90" fill="#38bdf8" fill-opacity="0.15" stroke="#38bdf8" stroke-opacity="0.45" />
+          <rect x="208" y="90" width="42" height="65" fill="#38bdf8" fill-opacity="0.12" stroke="#38bdf8" stroke-opacity="0.4" />
+        </svg>
+        <div class="domain-label">08. 城市地质<small>城市地下与空间安全</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S-T-E-P 文化内涵 -->
+  <section class="culture-section" id="culture">
+    <div class="section">
+      <div class="section-head">
+        <h2>企业文化内涵</h2>
+        <p>由四个核心价值首字母组成施德普（STEP）精神坐标</p>
+        <div class="line-accent"></div>
+      </div>
+      <div class="step-grid">
+        <div class="step-card">
+          <div class="step-big">S</div>
+          <div class="step-right">
+            <div class="step-cn">诚信</div>
+            <div class="step-en">incerity</div>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-big">T</div>
+          <div class="step-right">
+            <div class="step-cn">协作</div>
+            <div class="step-en">eamwork</div>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-big">E</div>
+          <div class="step-right">
+            <div class="step-cn">高效</div>
+            <div class="step-en">fficient</div>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-big">P</div>
+          <div class="step-right">
+            <div class="step-cn">专业</div>
+            <div class="step-en">rofession</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 高新技术企业重磅荣誉勋章 + 联系方式 -->
+  <section class="section" id="contact">
+    <div class="section-head">
+      <h2>资质荣誉与联系方式</h2>
+      <p>权威资质背书 · 期待携手合作</p>
+      <div class="line-accent"></div>
+    </div>
+    <div class="contact-box">
+      <div class="honor-plaque">
+        <div class="honor-badge" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="#f59e0b" fill-opacity="0.25" />
+          </svg>
+        </div>
+        <div>
+          <span style="color:#fbbf24; font-size:12px; font-weight:700; letter-spacing:1px;">权威认定资质</span>
+          <h3 style="margin:4px 0 6px; color:#fff; font-size:21px;">国家高新技术企业</h3>
+          <p style="margin:0; color:#cbd5e1; font-size:14px;">
+            证书编号：<strong>GR202461003391</strong><br />
+            发证时间：2024 年 12 月 16 日（有效期三年）
+          </p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>联系我们</h3>
+        <p><strong>公司地址：</strong>西安市旺座曲江 B 座 17 层</p>
+        <p><strong>联系邮箱：</strong><a href="mailto:zhaojingwen0619@gmail.com" style="color:var(--blue);">zhaojingwen0619@gmail.com</a></p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    西安施德普遥感科技有限公司 ｜ Xi’an STEP Remote Sensing Technology Co., LTD.
+  </footer>
 </body>
 </html>
