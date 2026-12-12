@@ -308,3 +308,75 @@ footer {
   .nav-links a { margin-left: 0; font-size: 14px; }
   .honor-plaque { flex-direction: column; text-align: center; }
 }
+/* 可点击提示与交互按钮 */
+[data-detail] { cursor: pointer; }
+.detail-trigger {
+  margin-top: 18px;
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid var(--blue);
+  background: rgba(56, 189, 248, 0.12);
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: all 0.2s;
+}
+.detail-trigger:hover { background: var(--blue-deep); color: #fff; }
+.chip[data-detail]:hover { background: rgba(56, 189, 248, 0.28); border-color: var(--blue); color: #fff; }
+.domain-card[data-detail]::after {
+  content: "点击查看详情 →";
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: rgba(7, 17, 30, 0.78);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: var(--blue);
+  opacity: 0.85;
+}
+
+/* 第 2/3 层详情弹窗抽屉 */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(4, 10, 20, 0.78);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-card {
+  width: min(620px, 100%);
+  background: linear-gradient(155deg, #0f2544, #091629);
+  border: 1px solid var(--blue);
+  border-radius: 16px;
+  padding: 32px;
+  position: relative;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 26px;
+  cursor: pointer;
+  line-height: 1;
+}
+.modal-close:hover { color: #fff; }
+.modal-tag { color: var(--gold); font-size: 13px; font-weight: 700; letter-spacing: 1px; }
+.modal-card h3 { margin: 8px 0 12px; font-size: 24px; color: #fff; }
+.modal-card p { color: #cbd5e1; margin: 0 0 16px; }
+.modal-card ul { padding-left: 20px; color: #bae6fd; margin: 0 0 24px; }
+.modal-card li { margin-bottom: 8px; }

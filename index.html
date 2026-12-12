@@ -26,7 +26,6 @@
     </nav>
   </header>
 
-  <!-- 首屏：深空星海 + 卫星扫描轨道矢量图 -->
   <section class="hero" id="top">
     <svg class="hero-bg-svg" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
@@ -36,14 +35,12 @@
         </radialGradient>
       </defs>
       <rect width="1440" height="800" fill="url(#glow)" />
-      <!-- 星空微粒 -->
       <g fill="#ffffff" opacity="0.75">
         <circle cx="140" cy="120" r="1.5" /><circle cx="310" cy="210" r="1" /><circle cx="480" cy="95" r="2" />
         <circle cx="670" cy="150" r="1.2" /><circle cx="890" cy="80" r="1.8" /><circle cx="1080" cy="190" r="1.4" />
         <circle cx="1290" cy="130" r="2" /><circle cx="210" cy="490" r="1.4" /><circle cx="1230" cy="440" r="1.6" />
         <circle cx="960" cy="610" r="1.3" /><circle cx="410" cy="640" r="1.8" /><circle cx="790" cy="310" r="1.2" />
       </g>
-      <!-- 卫星遥感扫描轨道弧线 -->
       <ellipse cx="720" cy="820" rx="920" ry="380" fill="none" stroke="#38bdf8" stroke-opacity="0.18" stroke-width="1.5" stroke-dasharray="8 8" />
       <ellipse cx="720" cy="820" rx="700" ry="270" fill="none" stroke="#60a5fa" stroke-opacity="0.25" stroke-width="1.2" />
       <circle cx="1160" cy="290" r="5" fill="#38bdf8" />
@@ -63,7 +60,7 @@
     </div>
   </section>
 
-  <!-- 视差板块 1：地质等高线矢量背景 -->
+  <!-- 视差板块 1 -->
   <section class="spotlight right" id="services">
     <svg class="spotlight-svg" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <g fill="none" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="1.5">
@@ -82,12 +79,13 @@
         <li>遥感地质调查与遥感地质填图</li>
         <li>建设项目压覆矿产资源储量评估报告</li>
         <li>矿山资源储量核查报告编制</li>
-        <li>煤及新能源矿产资源勘查服务</li>
+        <li>煤炭及新能源矿产资源勘查服务</li>
       </ul>
+      <button class="detail-trigger" data-detail="srv-geo">查看服务方案与交付物 →</button>
     </div>
   </section>
 
-  <!-- 视差板块 2：线性工程与无人机航迹矢量背景 -->
+  <!-- 视差板块 2 -->
   <section class="spotlight left">
     <svg class="spotlight-svg" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <path d="M0 390 C280 390 420 180 740 220 C960 250 1080 140 1200 120" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-opacity="0.45" />
@@ -105,10 +103,11 @@
         <li>矿山采空区调查与评价</li>
         <li>遥感水文地质调查分析</li>
       </ul>
+      <button class="detail-trigger" data-detail="srv-eng">查看服务方案与交付物 →</button>
     </div>
   </section>
 
-  <!-- 视差板块 3：山水生态监测网格矢量背景 -->
+  <!-- 视差板块 3 -->
   <section class="spotlight right">
     <svg class="spotlight-svg" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <path d="M0 440 L180 280 L340 370 L530 200 L720 380 L1200 300 L1200 500 L0 500 Z" fill="#10b981" fill-opacity="0.12" />
@@ -128,6 +127,7 @@
         <li>建设项目生态环境影响评价</li>
         <li>农业面源与重金属污染防治技术服务</li>
       </ul>
+      <button class="detail-trigger" data-detail="srv-eco">查看服务方案与交付物 →</button>
     </div>
   </section>
 
@@ -135,7 +135,7 @@
   <section class="section">
     <div class="section-head">
       <h2>遥感数据与软件研发能力</h2>
-      <p>多源卫星影像解译 × 行业地理信息系统自主研发</p>
+      <p>多源卫星影像解译 × 点击下方软件系统查看功能详情</p>
       <div class="line-accent"></div>
     </div>
     <div class="two-col">
@@ -155,27 +155,27 @@
       </div>
       <div class="tech-card">
         <h3>05. 地理信息系统及软件研发</h3>
-        <p style="color:#cbd5e1;">深耕行业数字化管理与空间决策平台定制研发：</p>
+        <p style="color:#cbd5e1;">点击任意系统标签，查看软件核心功能模块：</p>
         <div class="chip-list">
-          <span class="chip">矿山采空区信息管理系统</span>
-          <span class="chip">地质资料信息管理系统</span>
-          <span class="chip">生态环境信息管理系统</span>
-          <span class="chip">公路信息管理系统</span>
-          <span class="chip">智慧矿山综合系统</span>
+          <span class="chip" data-detail="soft-goaf">矿山采空区信息管理系统 ▸</span>
+          <span class="chip" data-detail="soft-archive">地质资料信息管理系统 ▸</span>
+          <span class="chip" data-detail="soft-eco">生态环境信息管理系统 ▸</span>
+          <span class="chip" data-detail="soft-road">公路信息管理系统 ▸</span>
+          <span class="chip" data-detail="soft-smartmine">智慧矿山综合系统 ▸</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 8 大应用领域全矢量插画卡片 -->
+  <!-- 8 大应用领域（全可点击弹出下一层详情） -->
   <section class="section" id="domains" style="padding-top: 16px;">
     <div class="section-head">
       <h2>八大重点应用领域</h2>
-      <p>空天地一体化遥感技术全面赋能行业实践</p>
+      <p>点击任意领域卡片，展开具体应用场景与技术路线</p>
       <div class="line-accent"></div>
     </div>
     <div class="domain-grid">
-      <div class="domain-card">
+      <div class="domain-card" data-detail="dom-land">
         <svg class="domain-svg" viewBox="0 0 300 200" aria-hidden="true">
           <rect x="30" y="30" width="90" height="60" fill="#10b981" fill-opacity="0.18" stroke="#38bdf8" stroke-opacity="0.4" />
           <polygon points="130,30 260,40 240,120 120,100" fill="#38bdf8" fill-opacity="0.14" stroke="#38bdf8" stroke-opacity="0.45" />
@@ -183,7 +183,7 @@
         </svg>
         <div class="domain-label">01. 国土资源<small>土地调查与空间监管</small></div>
       </div>
-      <div class="domain-card">
+      <div class="domain-card" data-detail="dom-survey">
         <svg class="domain-svg" viewBox="0 0 300 200" aria-hidden="true">
           <path d="M20 140 Q90 60 160 110 T280 70" fill="none" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.5" />
           <path d="M20 165 Q95 95 165 135 T280 95" fill="none" stroke="#60a5fa" stroke-width="1.5" stroke-opacity="0.35" />
@@ -191,42 +191,42 @@
         </svg>
         <div class="domain-label">02. 地质勘查<small>遥感填图与构造解译</small></div>
       </div>
-      <div class="domain-card">
+      <div class="domain-card" data-detail="dom-mineral">
         <svg class="domain-svg" viewBox="0 0 300 200" aria-hidden="true">
           <polygon points="150,30 220,75 190,145 105,135 85,70" fill="#f59e0b" fill-opacity="0.14" stroke="#f59e0b" stroke-opacity="0.55" />
           <line x1="150" y1="30" x2="145" y2="140" stroke="#f59e0b" stroke-opacity="0.3" />
         </svg>
         <div class="domain-label">03. 矿产资源<small>压覆评估与储量核查</small></div>
       </div>
-      <div class="domain-card">
+      <div class="domain-card" data-detail="dom-coal">
         <svg class="domain-svg" viewBox="0 0 300 200" aria-hidden="true">
           <path d="M20 150 L90 70 L160 120 L220 55 L285 140" fill="none" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.5" />
           <rect x="65" y="125" width="170" height="28" fill="#38bdf8" fill-opacity="0.1" stroke="#38bdf8" stroke-opacity="0.35" />
         </svg>
         <div class="domain-label">04. 煤炭及能源矿产<small>采空区评价与智慧矿山</small></div>
       </div>
-      <div class="domain-card">
+      <div class="domain-card" data-detail="dom-grid">
         <svg class="domain-svg" viewBox="0 0 300 200" aria-hidden="true">
           <path d="M90 150 L110 45 L130 150 M85 80 L135 80 M80 105 L140 105" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-opacity="0.55" />
           <path d="M135 80 Q210 115 280 75" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-opacity="0.55" />
         </svg>
         <div class="domain-label">05. 电网工程<small>输电走廊选线与巡检</small></div>
       </div>
-      <div class="domain-card">
+      <div class="domain-card" data-detail="dom-route">
         <svg class="domain-svg" viewBox="0 0 300 200" aria-hidden="true">
           <path d="M15 160 C90 150 130 60 285 45" fill="none" stroke="#38bdf8" stroke-width="6" stroke-opacity="0.22" />
           <path d="M15 160 C90 150 130 60 285 45" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="8 6" stroke-opacity="0.7" />
         </svg>
         <div class="domain-label">06. 公路铁路选线<small>线性工程地质勘选</small></div>
       </div>
-      <div class="domain-card">
+      <div class="domain-card" data-detail="dom-eco">
         <svg class="domain-svg" viewBox="0 0 300 200" aria-hidden="true">
           <path d="M20 140 Q110 55 190 115 T285 80 L285 180 L20 180 Z" fill="#10b981" fill-opacity="0.18" />
           <path d="M20 140 Q110 55 190 115 T285 80" fill="none" stroke="#10b981" stroke-width="2" stroke-opacity="0.65" />
         </svg>
         <div class="domain-label">07. 生态环境地质<small>生态修复与动态监测</small></div>
       </div>
-      <div class="domain-card">
+      <div class="domain-card" data-detail="dom-city">
         <svg class="domain-svg" viewBox="0 0 300 200" aria-hidden="true">
           <rect x="45" y="75" width="36" height="80" fill="#38bdf8" fill-opacity="0.15" stroke="#38bdf8" stroke-opacity="0.45" />
           <rect x="95" y="45" width="44" height="110" fill="#38bdf8" fill-opacity="0.22" stroke="#38bdf8" stroke-opacity="0.55" />
@@ -314,5 +314,19 @@
   <footer>
     西安施德普遥感科技有限公司 ｜ Xi’an STEP Remote Sensing Technology Co., LTD.
   </footer>
+
+  <!-- 第 2/3 层详情弹窗容器 -->
+  <div class="modal-backdrop" id="detail-modal">
+    <div class="modal-card">
+      <button class="modal-close" id="modal-close" aria-label="关闭">&times;</button>
+      <div class="modal-tag" id="modal-tag"></div>
+      <h3 id="modal-title"></h3>
+      <p id="modal-desc"></p>
+      <ul id="modal-points"></ul>
+      <a class="btn btn-blue" id="modal-contact-btn" href="#contact">联系咨询此项服务 →</a>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
 </body>
 </html>
