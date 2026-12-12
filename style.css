@@ -1,7 +1,7 @@
 :root {
   --bg-dark: #060f1d;
   --bg-panel: #0b1b32;
-  --bg-glass: rgba(8, 21, 40, 0.88);
+  --bg-glass: rgba(8, 21, 40, 0.86);
   --blue: #38bdf8;
   --blue-bright: #60a5fa;
   --blue-deep: #1d4ed8;
@@ -22,15 +22,15 @@ body {
   line-height: 1.7;
 }
 
-/* 顶部导航栏 */
+/* 顶部导航栏：白底无缝贴合你的 STEP 原版 Logo */
 .navbar {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(255, 255, 255, 0.96);
+  background: rgba(255, 255, 255, 0.98);
   backdrop-filter: blur(10px);
   border-bottom: 3px solid var(--blue-deep);
-  padding: 12px 32px;
+  padding: 10px 32px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -43,23 +43,10 @@ body {
   gap: 12px;
   text-decoration: none;
   color: #0f172a;
-}
-.brand-logo { display: flex; flex-direction: column; line-height: 1.1; }
-.brand-en {
-  font-family: Georgia, "Times New Roman", serif;
-  font-style: italic;
-  font-size: 22px;
   font-weight: 700;
-  letter-spacing: 2px;
-  color: #0f172a;
-  text-shadow: 2px 2px 0 rgba(148, 163, 184, 0.45);
+  font-size: 16px;
 }
-.brand-sub { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #1e293b; }
-.step-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 14px; }
-.step-bars i { display: block; width: 4px; border-radius: 1px; }
-.step-bars .b1 { height: 6px; background: #111827; }
-.step-bars .b2 { height: 10px; background: var(--red); }
-.step-bars .b3 { height: 14px; background: var(--gold); }
+.brand img { height: 42px; width: auto; object-fit: contain; }
 
 .nav-links a {
   color: #1e293b;
@@ -71,7 +58,7 @@ body {
 }
 .nav-links a:hover { color: var(--blue-deep); }
 
-/* 第一屏：Landed 全屏星空卫星视觉封面 */
+/* 第一屏：Landed 全屏星空真图封面 */
 .hero {
   position: relative;
   min-height: 86vh;
@@ -81,15 +68,10 @@ body {
   text-align: center;
   padding: 72px 24px;
   overflow: hidden;
-  background: radial-gradient(ellipse at 50% 25%, #12325e 0%, #071324 55%, #040a14 100%);
-}
-.hero-bg-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0.72;
-  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(6, 15, 29, 0.52) 0%, rgba(6, 15, 29, 0.90) 100%),
+    url("images/hero.jpg") center / cover no-repeat fixed,
+    radial-gradient(ellipse at 50% 25%, #12325e 0%, #071324 65%, #040a14 100%);
 }
 .hero-inner { position: relative; z-index: 2; max-width: 840px; }
 .badge-ht {
@@ -99,15 +81,15 @@ body {
   padding: 6px 16px;
   border-radius: 99px;
   border: 1px solid rgba(245, 158, 11, 0.65);
-  background: rgba(245, 158, 11, 0.14);
+  background: rgba(245, 158, 11, 0.16);
   color: #fcd34d;
   font-size: 13px;
   font-weight: 700;
   margin-bottom: 20px;
 }
-.hero h1 { font-size: 40px; margin: 0 0 10px; letter-spacing: 1px; color: #fff; }
+.hero h1 { font-size: 40px; margin: 0 0 10px; letter-spacing: 1px; color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,0.6); }
 .hero .en-name { font-size: 16px; color: var(--blue); letter-spacing: 1.4px; margin-bottom: 24px; }
-.hero .intro { color: #cbd5e1; font-size: 16px; margin: 0 auto 32px; max-width: 740px; }
+.hero .intro { color: #e2e8f0; font-size: 16px; margin: 0 auto 32px; max-width: 740px; text-shadow: 0 1px 6px rgba(0,0,0,0.6); }
 .btn {
   display: inline-block;
   padding: 12px 28px;
@@ -119,26 +101,20 @@ body {
 }
 .btn-blue { background: var(--blue-deep); color: #fff; border: 1px solid var(--blue); }
 .btn-blue:hover { background: #2563eb; transform: translateY(-2px); }
-.btn-ghost { border: 1px solid rgba(255, 255, 255, 0.4); color: #fff; }
+.btn-ghost { border: 1px solid rgba(255, 255, 255, 0.45); color: #fff; }
 .btn-ghost:hover { border-color: var(--blue); color: var(--blue); }
 
-/* Landed 标志性全屏视差矢量分屏（Spotlight） */
+/* Landed 标志性全屏视差大图分屏（Spotlight） */
 .spotlight {
   position: relative;
-  min-height: 440px;
+  min-height: 460px;
   display: flex;
   align-items: stretch;
   overflow: hidden;
   border-top: 1px solid var(--border);
-  background: linear-gradient(135deg, #071426 0%, #0e294d 100%);
-}
-.spotlight-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0.9;
-  pointer-events: none;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
 }
 .spotlight.right { justify-content: flex-end; }
 .spotlight.left { justify-content: flex-start; }
@@ -167,7 +143,7 @@ body {
 .section-head p { color: var(--muted); margin: 0; }
 .line-accent { width: 64px; height: 3px; background: linear-gradient(90deg, var(--blue), var(--gold)); margin: 14px auto 0; }
 
-/* 板块 4 & 5：专题图像 + GIS 研发 */
+/* 板块 4 & 5 */
 .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
 .tech-card {
   background: var(--bg-panel);
@@ -186,11 +162,11 @@ body {
   color: #bae6fd;
 }
 
-/* 8 大应用领域全矢量插画卡片 */
+/* 8 大应用领域图文卡片（真图 + 矢量混排） */
 .domain-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
 .domain-card {
   position: relative;
-  height: 196px;
+  height: 200px;
   border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--border);
@@ -200,21 +176,22 @@ body {
   transition: transform 0.25s, border-color 0.25s;
 }
 .domain-card:hover { transform: translateY(-4px); border-color: var(--blue); }
-.domain-svg {
+.domain-card img, .domain-svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  opacity: 0.85;
+  object-fit: cover;
   transition: transform 0.35s;
 }
-.domain-card:hover .domain-svg { transform: scale(1.05); }
+.domain-svg { opacity: 0.85; }
+.domain-card:hover img, .domain-card:hover .domain-svg { transform: scale(1.06); }
 .domain-label {
   position: relative;
   z-index: 2;
   width: 100%;
   padding: 16px;
-  background: linear-gradient(180deg, transparent 0%, rgba(6, 15, 29, 0.94) 68%);
+  background: linear-gradient(180deg, transparent 0%, rgba(6, 15, 29, 0.94) 72%);
   font-weight: 700;
   font-size: 16px;
   color: #fff;
@@ -300,15 +277,7 @@ footer {
   border-top: 1px solid var(--border);
 }
 
-@media (max-width: 768px) {
-  .hero h1 { font-size: 28px; }
-  .spotlight { min-height: 360px; }
-  .navbar { padding: 12px 16px; }
-  .nav-links { width: 100%; display: flex; gap: 14px; flex-wrap: wrap; }
-  .nav-links a { margin-left: 0; font-size: 14px; }
-  .honor-plaque { flex-direction: column; text-align: center; }
-}
-/* 可点击提示与交互按钮 */
+/* 可点击提示与交互弹窗抽屉 */
 [data-detail] { cursor: pointer; }
 .detail-trigger {
   margin-top: 18px;
@@ -336,12 +305,10 @@ footer {
   padding: 3px 9px;
   border-radius: 99px;
   background: rgba(7, 17, 30, 0.78);
-  border: 1px solid rgba(56, 189, 248, 0.4);
+  border: 1px solid rgba(56, 189, 248, 0.45);
   color: var(--blue);
-  opacity: 0.85;
 }
 
-/* 第 2/3 层详情弹窗抽屉 */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -380,3 +347,13 @@ footer {
 .modal-card p { color: #cbd5e1; margin: 0 0 16px; }
 .modal-card ul { padding-left: 20px; color: #bae6fd; margin: 0 0 24px; }
 .modal-card li { margin-bottom: 8px; }
+
+@media (max-width: 768px) {
+  .hero, .spotlight { background-attachment: scroll; }
+  .hero h1 { font-size: 28px; }
+  .spotlight { min-height: 360px; }
+  .navbar { padding: 12px 16px; }
+  .nav-links { width: 100%; display: flex; gap: 14px; flex-wrap: wrap; }
+  .nav-links a { margin-left: 0; font-size: 14px; }
+  .honor-plaque { flex-direction: column; text-align: center; }
+}
